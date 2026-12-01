@@ -43,9 +43,9 @@ $res = accessAuthorSheet(); ?>
 </head>
 <body>
   <a href="#" class="accesible" title="Contraste ACTIVAR/DESACTIVAR">◐</a>
-  <h1>Estudio sobre la publicación de títulos de rol de autoras y autores no binaries (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>)</h1>
+  <h1>Datos sobre la publicación de títulos de rol de autoras y autores no binaries (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>)</h1>
   <h2><u>Última actualización:</u> <?php echo $res[0][8]['formattedValue']; ?></h2>
-  <?php include("./autoras/presentacion.php"); ?>
+  <?php include("./autoras/presentacion_datos.php"); ?>
   <h2>Años</h2>
   <p>Los datos de años en cursos son provisionales y pueden cambiar a lo largo del año. Los datos de años pasados son definitivos salvo algún error en su recogida.</p>
   <?php for ($i = 2026; $i <= (date("Y")+1); $i++) { ?>
@@ -322,7 +322,7 @@ $res = accessAuthorSheet(); ?>
     </table>
   </div>
   <p><b><span style="color: #008000;">Editoriales con títulos publicados solo autoras</span> | <span style="color: #673AB7;">Editoriales con títulos publicados solo autores no binaries</span> | <span style="color: red;">Editoriales con títulos publicados solo autores</span> | <span style="color: #ffa500;">Editoriales con títulos publicados mixtos</span></b></p>
-  <?php include("./autoras/".AUTHOR_SPREADSHEET_SHEET_YEAR.".php"); ?>
+  <?php /* include("./autoras/".AUTHOR_SPREADSHEET_SHEET_YEAR.".php"); */ ?>
   <h3>Origen de este proyecto</h3>
   <p>Este proyecto surge de un vídeo de <a href="https://www.youtube.com/watch?v=KvTpwn6RNas&t=2985s">Friki Vetusto</a> en el que se presentaban las nominaciones a los Premios Vestutini 2025. En un momento dado se comenta que no había mujeres en las nominaciones, porque las editoriales no habían publicado a mujeres. Ante esas declaraciones, que me parecieron al principio muy fuertes, me pico la curiosidad y decidí a hacer la estadística para este año 2026.</p>
   <h3>Código abierto</h3>
