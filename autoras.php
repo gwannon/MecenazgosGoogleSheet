@@ -255,7 +255,7 @@ $res = accessAuthorSheet(); ?>
     });
   </script>
   <h2>Datos por editorial</h2>
-  <p>Aquí se muestran datos de editoriales que han publicado material de autores, autores NB y autoras españolas. Las editoriales que no aparecen aquí es porque no han publicado títulos que cumplan los requisitos para ser registrados en este estudio.</p>
+  <p>Aquí se muestran datos de editoriales que han publicado material de autores, autores NB y autoras españolas. Las editoriales que no aparecen aquí es porque no han publicado títulos que cumplan los requisitos para ser registrados en estos datos.</p>
   <div class="allchartseditorial">
     <h3>Títulos publicados</h3>
     <table>
