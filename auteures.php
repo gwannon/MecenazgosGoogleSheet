@@ -31,30 +31,30 @@ $res = accessAuthorSheet(); ?>
 <html lang="es">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Estudio sobre la publicación de títulos de rol de autoras y autores no binaries (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>)</title>
+    <title>Statistiques sur la publication d'ouvrages de JdR par des autrices et auteurices non-binaires (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>)</title>
     <meta charset="UTF-8" />
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=VT323&display=swap" rel="stylesheet">
     <link rel="canonical" href="https://gwannon.com/mecenazgos/" />
-    <meta name="description" content="Estudio sobre la publicación de títulos de rol de autoras y autores no binaries (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>). Actualizado a <?php echo UPDATE_DATE; ?>.">
-    <meta property="og:title" content="Estudio sobre la publicación de títulos de rol de autoras y autores no binaries (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>)">
-    <meta property="og:description" content="Estudio sobre la publicación de títulos de rol de autoras y autores no binaries (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>). Actualizado a <?php echo $res[0][7]['formattedValue']; ?>.">
+    <meta name="description" content="Statistiques sur la publication d'ouvrages de JdR par des autrices et auteurices non-binaires (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>). Dernière mise à jour : <?php echo UPDATE_DATE; ?>.">
+    <meta property="og:title" content="Statistiques sur la publication d'ouvrages de JdR par des autrices et auteurices non-binaires (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>)">
+    <meta property="og:description" content="Statistiques sur la publication d'ouvrages de JdR par des autrices et auteurices non-binaires (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>). Dernière mise à jour : <?php echo $res[0][7]['formattedValue']; ?>.">
     <meta property="og:url" content="https://gwannon.com/mecenazgos/" />
     <meta name="robots" content="noindex,nofollow" />
 </head>
 <body>
   <a href="#" class="accesible" title="Contraste ACTIVAR/DESACTIVAR">◐</a>
-  <h1>Datos sobre la publicación de títulos de rol de autoras y autores no binaries (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>)</h1>
-  <h2><u>Última actualización:</u> <?php echo $res[0][8]['formattedValue']; ?></h2>
-  <?php include("./autoras/presentacion_datos.php"); ?>
-  <h2>Años</h2>
-  <p>Los datos de años en cursos son provisionales y pueden cambiar a lo largo del año. Los datos de años pasados son definitivos salvo algún error en su recogida.</p>
-  <?php for ($i = 2026; $i <= (date("Y")+1); $i++) { ?>
+  <h1>Statistiques sur la publication d'ouvrages de JdR par des autrices et auteurices non-binaires (<?php echo AUTHOR_SPREADSHEET_SHEET_NAME; ?>)</h1>
+  <h2><u>Dernière mise à jour :</u> <?php echo $res[0][8]['formattedValue']; ?></h2>
+  <?php include("./autoras/presentacion_datos_fr.php"); ?>
+  <h2>Années</h2>
+  <p>Les données des années en cours sont provisoires et peuvent évoluer tout au long de l'année. Les données des années passées sont définitives sauf erreur lors de leur collecte.</p>
+  <?php for ($i = 2024; $i <= (date("Y")+1); $i++) { ?>
     <a class="button" href="/mecenazgos/auteures.php?year=<?php echo $i; ?>"><?php echo $i; ?></a>
   <?php } ?>
-  <h2>Gráficos con datos generales del <?php echo (strtolower (AUTHOR_SPREADSHEET_SHEET_NAME)); ?></h2>
+  <h2>Graphes avec les données générales de l'<?php echo (strtolower (AUTHOR_SPREADSHEET_SHEET_NAME)); ?></h2>
   <div class="allcharts">
     <div style="width: 50%; max-width: 100%; min-width: 450px;">
       <canvas id="titulos-publicados"></canvas>
@@ -63,18 +63,18 @@ $res = accessAuthorSheet(); ?>
       <canvas id="paginas-publicadas"></canvas>
     </div>
   </div> 
-  <h2>Listado de proyectos roleros publicados de autoras, autores no binaries y autores españoles durante el <?php echo (strtolower (AUTHOR_SPREADSHEET_SHEET_NAME)); ?></h2>
+  <h2>Liste de projets rôlistes publiés par des autrices, auteurices non-binaires et des auteurs francophones pendant l'<?php echo (strtolower (AUTHOR_SPREADSHEET_SHEET_NAME)); ?></h2>
   <div class="tables">
     <table>
       <thead>
         <tr>
           <th>Nº</th>
-          <th>Editorial</th>
-          <th>Título</th>
-          <th>Autoras</th>
-          <th>Autores NB</th>
-          <th>Autores</th>
-          <th>Páginas</th>
+          <th>Éditeur</th>
+          <th>Titre</th>
+          <th>Autrices</th>
+          <th>Auteurices NB</th>
+          <th>Auteurs</th>
+          <th>Pages</th>
         </tr>
       </thead>
       <tbody>
@@ -174,7 +174,7 @@ $res = accessAuthorSheet(); ?>
       </tbody>
     </table>
   </div>
-  <p><b><span style="color: #008000;">Títulos publicados solo autoras</span> | <span style="color: #673AB7;">Títulos publicados solo autores no binaries</span> | <span style="color: red;">Títulos publicados solo autores</span> | <span style="color: #ffa500;">Títulos publicados mixtos</span></b></p>
+  <p><b><span style="color: #008000;">Ouvrages publiés (autrices uniquement)</span> | <span style="color: #673AB7;">Ouvrages publiés (auteurices NB uniquement)</span> | <span style="color: red;">Ouvrages publiés (auteurs uniquement)</span> | <span style="color: #ffa500;">Ouvrages publiés mixtes</span></b></p>
   <script>
     new Chart(document.getElementById("titulos-publicados"), {
       type: 'pie',
@@ -185,7 +185,7 @@ $res = accessAuthorSheet(); ?>
           },
           title: {
             display: true,
-            text: 'Títulos publicados (<?=$stats['titulos']; ?>)',
+            text: 'Titres publiés (<?=$stats['titulos']; ?>)',
             font: {
               size: 36,
               family: "VT323"
@@ -195,13 +195,13 @@ $res = accessAuthorSheet(); ?>
       },
       data: { 
         labels: [
-          'Títulos con solo autores (<?=round(($stats['titulos_solo_autores']/$stats['titulos'] * 100), 2); ?>%)',
-          'Títulos con solo autoras (<?=round(($stats['titulos_solo_autoras']/$stats['titulos'] * 100), 2); ?>%)',
-          'Títulos con solo autores NB (<?=round(($stats['titulos_solo_autoresnb']/$stats['titulos'] * 100), 2); ?>%)',
-          'Títulos con equipos mixtos (<?=round(($stats['titulos_mixtos']/$stats['titulos'] * 100), 2); ?>%)'
+          'Ouvrages (auteurs uniquement) (<?=round(($stats['titulos_solo_autores']/$stats['titulos'] * 100), 2); ?>%)',
+          'Ouvrages (autrices uniquement) (<?=round(($stats['titulos_solo_autoras']/$stats['titulos'] * 100), 2); ?>%)',
+          'Ouvrages (auteurices NB uniquement) (<?=round(($stats['titulos_solo_autoresnb']/$stats['titulos'] * 100), 2); ?>%)',
+          'Ouvrages par des équipes mixtes (<?=round(($stats['titulos_mixtos']/$stats['titulos'] * 100), 2); ?>%)'
         ],
         datasets: [{
-          label: 'Títulos publicados: ',
+          label: 'Pages publiées: ',
           data: [
             <?=$stats['titulos_solo_autores']; ?>,
             <?=$stats['titulos_solo_autoras']; ?>,
@@ -227,7 +227,7 @@ $res = accessAuthorSheet(); ?>
           },
           title: {
             display: true,
-            text: 'Páginas publicadas (<?=$stats['titulos_paginas']; ?>)',
+            text: 'Pages publiées (<?=$stats['titulos_paginas']; ?>)',
             font: {
               size: 36,
               family: "VT323"
@@ -237,9 +237,9 @@ $res = accessAuthorSheet(); ?>
       },
       data: { 
         labels: [
-          'Páginas publicadas por autores (<?=round(($stats['titulos_autores_paginas']/$stats['titulos_paginas'] * 100), 2); ?>%)',
-          'Páginas publicadas por autoras (<?=round(($stats['titulos_autoras_paginas']/$stats['titulos_paginas'] * 100), 2); ?>%)',
-          'Páginas publicadas por autores NB (<?=round(($stats['titulos_autoresnb_paginas']/$stats['titulos_paginas'] * 100), 2); ?>%)'
+          'Páginas publiées (auteurs) (<?=round(($stats['titulos_autores_paginas']/$stats['titulos_paginas'] * 100), 2); ?>%)',
+          'Páginas publiées (autrices) (<?=round(($stats['titulos_autoras_paginas']/$stats['titulos_paginas'] * 100), 2); ?>%)',
+          'Páginas publiées (auteurices) (<?=round(($stats['titulos_autoresnb_paginas']/$stats['titulos_paginas'] * 100), 2); ?>%)'
         ],
         datasets: [{
           label: 'Páginas: ',
@@ -257,19 +257,19 @@ $res = accessAuthorSheet(); ?>
       }
     });
   </script>
-  <h2>Datos por editorial</h2>
-  <p>Aquí se muestran datos de editoriales que han publicado material de autores, autores NB y autoras españolas. Las editoriales que no aparecen aquí es porque no han publicado títulos que cumplan los requisitos para ser registrados en estos datos.</p>
+  <h2>Données par éditeur</h2>
+  <p>Ci-dessous les données des éditeurs qui ont publié auteurs, des auteurices NB et des autrices francophones. Les éditeurs qui n'apparaissent pas ici n'ont pas publiés d'ouvrages qui remplissent les conditions pour être inclus dans ces statistiques.</p>
   <div class="allchartseditorial">
-    <h3>Títulos publicados</h3>
+    <h3>Titres publiés</h3>
     <table>
       <thead>
         <tr>
-          <th>Editorial</th>
-          <th>Nº de títulos</th>
-          <th colspan="2">Títulos con<br/>solo autores</th>
-          <th colspan="2">Títulos con<br/>solo autoras</th>
-          <th colspan="2">Títulos con<br/>solo autores NB</th>
-          <th colspan="2">Títulos con<br/>equipos mixtos</th>
+          <th>Éditeur</th>
+          <th>Nº de titres</th>
+          <th colspan="2">Ouvrages (auteurs uniquement)</th>
+          <th colspan="2">Ouvrages (autrices uniquement)</th>
+          <th colspan="2">Ouvrages (auteurices NB uniquement)</th>
+          <th colspan="2">Ouvrages par des équipes mixtes</th>
         </tr>
       </thead>
       <tbody>
@@ -293,16 +293,15 @@ $res = accessAuthorSheet(); ?>
         <?php } ?>
       </tbody>
     </table>
-
-    <h3>Páginas publicadas</h3>
+    <h3>Pages publiées</h3>
     <table>
       <thead>
         <tr>
-          <th>Editorial</th>
-          <th>Páginas publicadas</th>
-          <th colspan="2">Páginas publicadas<br/>por autores</th>
-          <th colspan="2">Páginas publicadas<br/>por autoras</th>
-          <th colspan="2">Páginas publicadas<br/>por autores NB</th>
+          <th>Éditeur</th>
+          <th>Pages publiées</th>
+          <th colspan="2">Pages publiées<br/>(auteurs)</th>
+          <th colspan="2">Pages publiées<br/>(autrices)</th>
+          <th colspan="2">Pages publiées<br/>(auteurices)</th>
         </tr>
       </thead>
       <tbody>
@@ -324,9 +323,9 @@ $res = accessAuthorSheet(); ?>
       </tbody>
     </table>
   </div>
-  <p><b><span style="color: #008000;">Editoriales con títulos publicados solo autoras</span> | <span style="color: #673AB7;">Editoriales con títulos publicados solo autores no binaries</span> | <span style="color: red;">Editoriales con títulos publicados solo autores</span> | <span style="color: #ffa500;">Editoriales con títulos publicados mixtos</span></b></p>
-  <h3>Código abierto</h3>
-  <p>Todo el código de la web puedes encontrarlo en <a href="https://github.com/gwannon/MecenazgosGoogleSheet" target="_blank">GitHub</a> con licencia GNU General Public License v3.0</a>.</p>
+  <p><b><span style="color: #008000;">Ouvrages publiés (autrices uniquement)</span> | <span style="color: #673AB7;">Ouvrages publiés (auteurices NB uniquement)s</span> | <span style="color: red;">Ouvrages publiés (auteurs uniquement)</span> | <span style="color: #ffa500;">Ouvrages publiés (équipes mixtes)</span></b></p>
+  <h3>Code Open Source</h3>
+  <p>Vous pouvez retrouver l'ensemble du code de ce site sur <a href="https://github.com/gwannon/MecenazgosGoogleSheet" target="_blank">GitHub</a> sous licence GNU General Public License v3.0.</p>
   <style>
       <?php echo file_get_contents(__DIR__ . '/inc/style.css'); ?>
   </style>
