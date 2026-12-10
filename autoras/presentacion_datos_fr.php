@@ -1,0 +1,12 @@
+<p>Ce site web est une tentative de montrer des informations sur le rôle des autrices et auteurices non-binaires d'ouvrages rôlistes en France, par an, en commençant par 2026.</p>
+<p>Les règles et paramètres suivants ont été pris en compte lors de la collecte de données :</p>
+<ol>
+<li>Ont été enregistrés les contenus rôlistes (jeux, scénarios, suppléments, essais théoriques, livres de conseils rôlistes, etc.) écrits par des auteurices francophones et publiés par des éditeurs et des collectifs, selon ce qui est enregistré dans https://www.legrog.org/chronologie/ouvrages. Les données ont été collectées à la main par un humain.</li>
+<li>On a tenté de ne garder que ce qui a été imprimé, sous forme physique, avec 16 pages ou plus, et d'exclure le matériel promotionnel qui, par exemple, serait offert par les éditeurs à certaines occasions ou les récompenses spéciales lors des foulancements. L'idée étant de mesurer l'intention de publier le titre en lui-même.</li>
+<li>Nous avons exclu tout ce qui a été auto-édité, parce que nous tentons de montrer comment les éditeurs interagissent avec les auteurices (ce qui n'arrive évidemment pas dans l'auto-édition).</li>
+<li>Est considérée auteurice toute personne que le GROG signale en tant que telle dans le champ "Création et rédaction".</li>
+<li>On utilise le nombre de pages imprimées pour estimer la tailler ou la complexité des oeuvres qui sont effectivement publiées. Ce n'est pas un système parfait, mais c'est bien plus réaliste que simplement compter le nombre d'oeuvres publiées. Lorsqu'une oeuvre a plusieurs auterices, on a divisé le nombre de pages par le nombre d'auteurices pour obtenir la moyenne de combien de pages en a écrit chacun-e.</li>
+<li>On a utilisé le genre "normalement" attribué à chaque prénom pour déterminer s'il s'agissait d'un auteur ou d'une autrice. Ce n'est pas le système parfait, mais s'il n'y a pas de pronoms ou de bio sur le GROG, c'est le plus loin qu'on ait pu aller sans devoir aller leur demander directement et envahir leur vie privée. C'est également plus difficile de déterminer si une personne est NB à travers cette méthode.</li>
+</ol>
+<p>Ce site est vivant et mis à jour au fil de mois jusqu'à pouvoir avoir une idée générale à la fin de l'année. Et même au cours de l'année, on peut voir des tendances.</p>
+<p style="border: 1px solid var(--main-color); padding: 5px;">Si vous détectez des données obsolètes ou vous croyez qu'il manque un autre titre publié, vous pouvez me contacter par <a href="mailto:yveszavaletab@gmail.com">yveszavaletab@gmail.com</a>.</p>
