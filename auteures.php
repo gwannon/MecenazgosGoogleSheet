@@ -51,7 +51,7 @@ $res = accessAuthorSheet(); ?>
   <?php include("./autoras/presentacion_datos_fr.php"); ?>
   <h2>Années</h2>
   <p>Les données des années en cours sont provisoires et peuvent évoluer tout au long de l'année. Les données des années passées sont définitives sauf erreur lors de leur collecte.</p>
-  <?php for ($i = 2024; $i <= (date("Y")+1); $i++) { ?>
+  <?php for ($i = 2022; $i <= (date("Y")+1); $i++) { ?>
     <a class="button" href="/mecenazgos/auteures.php?year=<?php echo $i; ?>"><?php echo $i; ?></a>
   <?php } ?>
   <h2>Graphes avec les données générales de l'<?php echo (strtolower (AUTHOR_SPREADSHEET_SHEET_NAME)); ?></h2>

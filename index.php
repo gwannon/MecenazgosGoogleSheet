@@ -9,6 +9,8 @@ if(!isset($_REQUEST['log']) || $_REQUEST['log'] != 'no') registerLog("Mecenazgos
 
 if(!isset($_REQUEST['log'])) loadCache();
 
+$inocentada = "28/12/2026";
+
 ob_start();
 
 $stats = [];
@@ -132,11 +134,18 @@ $res = accessSheet(); ?>
                 if(in_array($plataforma, $plataformas)) { $is_preventa = false; $clases[] = "mecenazgo"; }
                 else { $is_preventa = true; $clases[] = "preventa"; }
 
+                if(date("d/m/Y") == $inocentada && $editorial == 'Shadowlands' && $proyecto[7]['formattedValue'] == "") {
+                  $proyecto[7]['formattedValue'] = $inocentada;
+                }
+
                 //Fechas
                 $fecha_mecenazgo_conseguido = transformDate($proyecto[4]['formattedValue']);
                 $fecha_ultima_actualizacion = transformDate($proyecto[5]['formattedValue']);
                 $fecha_entrega_oficial = transformDate($proyecto[6]['formattedValue']);
                 $fecha_final = (isset($proyecto[7]['formattedValue']) && $proyecto[7]['formattedValue'] != '' ? transformDate($proyecto[7]['formattedValue']) : "PENDIENTE");
+
+
+
 
                 if ($fecha_mecenazgo_conseguido != '') {
                     $temp = new DateTime($fecha_mecenazgo_conseguido);
