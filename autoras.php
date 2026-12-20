@@ -49,7 +49,7 @@ $res = accessAuthorSheet(); ?>
   <h2>Años</h2>
   <p>Los datos de años en cursos son provisionales y pueden cambiar a lo largo del año. Los datos de años pasados son definitivos salvo algún error en su recogida.</p>
   <?php for ($i = 2026; $i <= (date("Y")+1); $i++) { ?>
-    <a class="button" href="/mecenazgos/autoras.php?year=<?php echo $i; ?><?php echo ( isset($_GET['log']) ? '&log=no' : '' ); ?>"><?php echo $i; ?></a>
+    <a class="button" href="/mecenazgos/autoras.php?year=<?php echo $i; ?><?php /*echo ( isset($_GET['log']) ? '&log=no' : '' );*/ ?>"><?php echo $i; ?></a>
   <?php } ?>
   <h2>Gráficos con datos generales del <?php echo (strtolower (AUTHOR_SPREADSHEET_SHEET_NAME)); ?></h2>
   <div class="allcharts">
